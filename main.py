@@ -1,83 +1,79 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
-app = FastAPI(title="Website Backend")
+app = FastAPI()
 
 @app.get("/", response_class=HTMLResponse)
-def home():
+async def read_root():
     html_content = """
     <!DOCTYPE html>
-    <html lang="en">
+    <html>
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Lumière Botanicals</title>
+        <title>Lumière Serum | V2</title>
         <style>
             body {
+                background-color: #ffffff;
+                color: #222222;
                 font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-                background-color: #fdfdfd;
-                color: #222;
-                margin: 0;
-                padding: 0;
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
                 align-items: center;
+                justify-content: center;
                 height: 100vh;
+                margin: 0;
                 text-align: center;
             }
-            .hero {
+            .product-container {
                 max-width: 600px;
-                padding: 50px;
-                background: #ffffff;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+                padding: 40px;
+            }
+            .product-image-placeholder {
+                width: 400px;
+                height: 400px; /* Perfect 1x1 ratio */
+                background-color: #fcfcfc;
+                border: 1px solid #e0e0e0;
+                margin: 0 auto 40px auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #888888;
+                font-size: 12px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
             }
             h1 {
+                font-size: 2.2rem;
                 font-weight: 300;
-                letter-spacing: 4px;
+                letter-spacing: 6px;
                 margin-bottom: 15px;
                 text-transform: uppercase;
             }
             p {
-                font-weight: 300;
-                color: #666;
+                font-size: 1rem;
                 line-height: 1.8;
-                margin-bottom: 30px;
+                color: #555555;
+                margin-bottom: 35px;
             }
-            .button {
+            .badge {
                 display: inline-block;
-                padding: 12px 24px;
-                border: 1px solid #222;
-                color: #222;
-                text-decoration: none;
-                text-transform: uppercase;
-                font-size: 11px;
+                padding: 10px 20px;
+                border: 1px solid #222222;
+                font-size: 0.75rem;
                 letter-spacing: 2px;
-                transition: all 0.3s ease;
-            }
-            .button:hover {
-                background-color: #222;
-                color: #fff;
+                text-transform: uppercase;
             }
         </style>
     </head>
     <body>
-        <div class="hero">
-            <h1>Lumière</h1>
-            <p>Experience our latest botanical serum. Crafted for calm, clarity, and a flawless routine.</p>
-            <a href="/docs" class="button">View API Documentation</a>
+        <div class="product-container">
+            <div class="product-image-placeholder">
+                <span>Cinematic Video / Image Area</span>
+            </div>
+            <h1>Lumière Serum</h1>
+            <p>A minimalist, botanical formulation designed to restore natural luminosity. <br><br><b>AUTOMATED DEPLOYMENT SUCCESSFUL.</b></p>
+            <div class="badge">Live Pipeline V2</div>
         </div>
     </body>
     </html>
     """
-    return html_content
-
-# We will keep your old endpoint here so the API still functions!
-@app.get("/products/featured")
-def get_featured_product():
-    return {
-        "id": 1,
-        "name": "Lumière Botanical Serum",
-        "aesthetic": "Minimalist",
-        "status": "In Stock"
-    }
+    return HTMLResponse(content=html_content, status_code=200)
