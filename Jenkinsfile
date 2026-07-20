@@ -19,7 +19,7 @@ pipeline {
         }
         stage('Deploy to AlmaLinux VM') {
             steps {
-                sshagent(['your-jenkins-ssh-credential-id']) {
+                sshagent(['alma-vm-ssh-key']) {
                     sh "docker save ${IMAGE_NAME}:latest > app_image.tar"
                     sh "scp -o StrictHostKeyChecking=no app_image.tar ${VM_USER}@${VM_IP}:~/"
                     sh """
