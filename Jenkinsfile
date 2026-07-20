@@ -25,7 +25,7 @@ pipeline {
                     sh """
                     ssh -o StrictHostKeyChecking=no ${VM_USER}@${VM_IP} '
                         set -e
-                        docker load < ~/app_image.tar &&
+                        docker load < ~/app_image.tar
                         rm ~/app_image.tar
                         docker stop ${IMAGE_NAME} || true
                         docker rm -f ${IMAGE_NAME} || true
