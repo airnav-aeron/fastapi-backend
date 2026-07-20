@@ -25,6 +25,7 @@ pipeline {
                     sh """
                     ssh -o StrictHostKeyChecking=no ${VM_USER}@${VM_IP} '
                         docker load < ~/app_image.tar &&
+                        rm ~/app_image.tar &&
                         docker stop ${IMAGE_NAME} || true &&
                         docker rm ${IMAGE_NAME} || true &&
                         docker run -d --name ${IMAGE_NAME} -p 80:8000 ${IMAGE_NAME}:latest
