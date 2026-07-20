@@ -24,11 +24,12 @@ pipeline {
                     sh "scp -o StrictHostKeyChecking=no app_image.tar ${VM_USER}@${VM_IP}:~/"
                     sh """
                     ssh -o StrictHostKeyChecking=no ${VM_USER}@${VM_IP} '
+                        set -e
                         docker load < ~/app_image.tar &&
-                        rm ~/app_image.tar &&
-                        docker stop ${IMAGE_NAME} || true &&
-                        docker rm ${IMAGE_NAME} || true &&
-                        docker run -d --name ${IMAGE_NAME} -p 80:8000 ${IMAGE_NAME}:latest
+                        rm ~/app_image.tar
+                        docker stop ${IMAGE_NAME} || true
+                        docker rm -f ${IMAGE_NAME} || true
+                        docker run -d --name ${IMAGE_NAME} -p 127.0.0.1:8001:8000 ${IMAGE_NAME}:latest
                     '
                     """
                 }
