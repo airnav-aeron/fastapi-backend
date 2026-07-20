@@ -69,7 +69,7 @@ async def read_root():
             <div class="product-image-placeholder">
                 <span>Cinematic Video / Image Area</span>
             </div>
-            <h1>Lumière Serum</h1>
+            <h1>Lumière Serumaa</h1>
             <p>A minimalist, botanical formulation designed to restore natural luminosity. <br><br><b>AUTOMATED DEPLOYMENT SUCCESSFUL.</b></p>
             <div class="badge">Live Pipeline V2</div>
         </div>
